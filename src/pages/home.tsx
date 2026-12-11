@@ -31,27 +31,28 @@ function FloatingDraggable({
   src,
   alt,
   dragConstraints,
+  draggable = true,
   innerClassName,
 }: {
   className: string;
   src: string;
   alt: string;
   dragConstraints: React.RefObject<HTMLElement | null>;
+  draggable?: boolean;
   innerClassName?: string;
 }) {
   return (
     <motion.div
-      className={cn(className, "pointer-events-auto touch-none cursor-grab active:cursor-grabbing")}
-      drag
+      className={cn(className, draggable && "cursor-grab active:cursor-grabbing")}
+      drag={draggable}
       dragConstraints={dragConstraints}
       dragElastic={0.08}
       dragMomentum={false}
-      whileDrag={{ scale: 1.02 }}
+      whileDrag={draggable ? { scale: 1.02 } : undefined}
     >
       <img
         src={src}
         alt={alt}
-        draggable={false}
         className={innerClassName ?? "w-full h-full object-contain drop-shadow-2xl"}
       />
     </motion.div>
@@ -94,10 +95,11 @@ export default function Home() {
             src={`${import.meta.env.BASE_URL}images/logo-shape.png`}
             alt=""
             className={cn(
-              "absolute top-18 z-20 w-28 sm:w-36 opacity-80",
+              "absolute top-18 w-28 sm:w-36 opacity-80",
               dir === "rtl" ? "left-3" : "right-3"
             )}
             dragConstraints={heroRef}
+            draggable={false}
             innerClassName={cn(
               "w-full h-full object-contain drop-shadow-2xl will-change-transform",
               isMobile ? "float-gentle" : "float-rise"
@@ -107,10 +109,11 @@ export default function Home() {
             src={`${import.meta.env.BASE_URL}images/floating-sticker-1.png`}
             alt=""
             className={cn(
-              "absolute bottom-8 z-20 w-36 sm:w-44 opacity-75",
+              "absolute bottom-8 w-36 sm:w-44 opacity-75",
               dir === "rtl" ? "left-[-1rem]" : "right-[-1rem]"
             )}
             dragConstraints={heroRef}
+            draggable={false}
             innerClassName={cn(
               "w-full h-full object-contain drop-shadow-2xl will-change-transform",
               isMobile ? "float-drift" : "float-sway"
@@ -120,10 +123,11 @@ export default function Home() {
             src={`${import.meta.env.BASE_URL}images/floating-sticker-2.png`}
             alt=""
             className={cn(
-              "absolute top-[42%] z-20 w-24 sm:w-32 opacity-70",
+              "absolute top-[42%] w-24 sm:w-32 opacity-70",
               dir === "rtl" ? "left-[18%]" : "right-[18%]"
             )}
             dragConstraints={heroRef}
+            draggable={false}
             innerClassName={cn(
               "w-full h-full object-contain drop-shadow-2xl will-change-transform",
               isMobile ? "float-tilt-soft" : "float-tilt"
@@ -221,27 +225,14 @@ export default function Home() {
                 dragMomentum={false}
                 whileDrag={{ scale: 1.02 }}
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-                    A little note
-                  </span>
-                  <Star size={16} className="fill-primary text-primary" />
+                <div className="w-10 h-10 rounded-full bg-primary mb-4" />
+                <div className="space-y-2">
+                  <div className="h-2 w-full bg-muted rounded-full" />
+                  <div className="h-2 w-2/3 bg-muted rounded-full" />
+                  <div className="h-2 w-4/5 bg-muted rounded-full" />
                 </div>
-                <div className="relative">
-                  <div className="absolute -top-5 right-0 flex h-10 w-10 rotate-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
-                    <span className="font-display text-xs">♡</span>
-                  </div>
-                  <p className="font-display text-4xl leading-[0.9] text-foreground">
-                    Good things
-                    <br />
-                    stick around.
-                  </p>
-                  <p className="mt-3 font-sans text-xs text-muted-foreground">
-                    Made to make you smile.
-                  </p>
-                </div>
-                <div className="flex items-center justify-between border-t border-border pt-3">
-                  <span className="font-display text-xs tracking-wide text-primary">MADE WITH LOVE</span>
+                <div className="mt-8 pt-4 border-t border-border flex justify-between">
+                  <span className="font-display text-xs text-muted-foreground">IN PROGRESS</span>
                   <CheckCircle2 size={14} className="text-primary" />
                 </div>
               </motion.div>

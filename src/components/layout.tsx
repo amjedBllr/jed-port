@@ -142,7 +142,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             : "bg-transparent py-6"
         )}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-10 md:px-8 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="group relative z-50">
             <motion.div
