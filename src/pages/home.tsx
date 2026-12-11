@@ -138,7 +138,7 @@ export default function Home() {
           />
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
+        <div className="max-w-7xl mx-auto px-6 w-full relative z-10 max-lg:-translate-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
             {/* Left Content */}
@@ -148,21 +148,21 @@ export default function Home() {
               animate="visible"
               variants={staggerContainer}
             >
-              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-full border border-border w-fit mb-8 shadow-lg">
+              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-full border border-border w-fit mb-9 lg:mb-8 shadow-lg">
                 <Zap size={16} className="text-primary fill-primary" />
                 <span className="font-sans text-xs font-bold uppercase tracking-widest text-foreground">{portfolio.profile.name} · {localize(portfolio.profile.title, lang)}</span>
               </motion.div>
 
               <motion.h1
                 variants={fadeUp}
-                className={cn("font-display leading-[0.85] mb-6 text-foreground", t.hero.headingSize)}
+                className={cn("font-display leading-[0.85] mb-8 lg:mb-6 text-foreground", t.hero.headingSize)}
               >
                 {localize(portfolio.profile.hero.line1, lang)}<br />
                 <span className="text-primary">{localize(portfolio.profile.hero.line2, lang)}</span><br />
                 {localize(portfolio.profile.hero.line3, lang)}
               </motion.h1>
 
-              <motion.p variants={fadeUp} className="text-sm md:text-base font-sans text-muted-foreground max-w-xl mb-10 leading-relaxed">
+              <motion.p variants={fadeUp} className="text-sm md:text-base font-sans text-muted-foreground max-w-xl mb-12 lg:mb-10 leading-relaxed">
                 {localize(portfolio.profile.hero.subtitle, lang)}
               </motion.p>
 
@@ -221,7 +221,8 @@ export default function Home() {
                 className="absolute top-[30%] right-[20%] w-48 h-64 bg-card border-2 border-border rounded-xl -rotate-6 shadow-2xl p-4 flex flex-col justify-between z-10 cursor-grab active:cursor-grabbing"
                 drag
                 dragElastic={0.08}
-                dragMomentum={false}
+                dragMomentum
+                dragTransition={{ power: 0.1, timeConstant: 250 }}
                 whileDrag={{ scale: 1.02 }}
               >
                 <div className="w-10 h-10 rounded-full bg-primary/15 text-primary mb-4 flex items-center justify-center">
