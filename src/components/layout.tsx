@@ -25,7 +25,7 @@ function PortLogo() {
     <img
       src={`${import.meta.env.BASE_URL}logo.png`}
       alt={portfolio.profile.name}
-      className="h-18 w-auto object-contain md:h-12"
+      className="h-8 w-auto object-contain md:h-12"
     />
   );
 }
