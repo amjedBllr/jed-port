@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, useDragControls } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, Star, Zap, CheckCircle2 } from "lucide-react";
 import { Layout } from "@/components/layout";
@@ -30,30 +30,37 @@ function FloatingDraggable({
   className,
   src,
   alt,
-  dragConstraints,
   draggable = true,
   innerClassName,
 }: {
   className: string;
   src: string;
   alt: string;
-  dragConstraints: React.RefObject<HTMLElement | null>;
   draggable?: boolean;
   innerClassName?: string;
 }) {
+  const dragControls = useDragControls();
+
   return (
     <motion.div
-      className={cn(className, draggable && "cursor-grab active:cursor-grabbing")}
+      className={cn(
+        className,
+        draggable && "pointer-events-auto touch-none select-none cursor-grab active:cursor-grabbing"
+      )}
       drag={draggable}
-      dragConstraints={dragConstraints}
+      dragControls={dragControls}
+      dragListener={false}
       dragElastic={0.08}
-      dragMomentum={false}
+      dragMomentum
+      dragTransition={{ power: 0.1, timeConstant: 250 }}
       whileDrag={draggable ? { scale: 1.02 } : undefined}
     >
       <img
         src={src}
         alt={alt}
+        draggable={false}
         className={innerClassName ?? "w-full h-full object-contain drop-shadow-2xl"}
+        onPointerDown={draggable ? (event) => dragControls.start(event) : undefined}
       />
     </motion.div>
   );
@@ -64,7 +71,6 @@ export default function Home() {
   const isMobile = useIsMobile();
   const [overlayIdx, setOverlayIdx] = useState<number | null>(null);
   const [projectOverlayId, setProjectOverlayId] = useState<string | null>(null);
-  const heroRef = useRef<HTMLElement>(null);
 
   const activeService = overlayIdx !== null ? portfolio.capabilities.items[overlayIdx] : null;
   const featuredProjects = portfolio.projects.filter((project) => project.published && project.featured).slice(0, 4);
@@ -79,7 +85,7 @@ export default function Home() {
   return (
     <Layout>
       {/* HERO SECTION */}
-      <section ref={heroRef} className="relative min-h-[88vh] -mt-[40px] flex items-center overflow-hidden">
+      <section className="relative min-h-[88vh] -mt-[40px] flex items-center overflow-hidden">
         <div className={cn(
           "absolute top-20 right-[10%] w-[30vw] h-[30vw] bg-primary/20 rounded-full pointer-events-none",
           isMobile ? "blur-[56px]" : "blur-[100px]"
@@ -90,7 +96,7 @@ export default function Home() {
         )} />
 
         {/* Mobile-only floating stickers — absolutely positioned in hero background */}
-        <div className="lg:hidden absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="lg:hidden absolute inset-0 z-20 pointer-events-none">
           <FloatingDraggable
             src={`${import.meta.env.BASE_URL}images/logo-shape.png`}
             alt=""
@@ -98,8 +104,7 @@ export default function Home() {
               "absolute top-18 w-28 sm:w-36 opacity-80",
               dir === "rtl" ? "left-3" : "right-3"
             )}
-            dragConstraints={heroRef}
-            draggable={false}
+            draggable
             innerClassName={cn(
               "w-full h-full object-contain drop-shadow-2xl will-change-transform",
               isMobile ? "float-gentle" : "float-rise"
@@ -112,8 +117,7 @@ export default function Home() {
               "absolute bottom-8 w-36 sm:w-44 opacity-75",
               dir === "rtl" ? "left-[-1rem]" : "right-[-1rem]"
             )}
-            dragConstraints={heroRef}
-            draggable={false}
+            draggable
             innerClassName={cn(
               "w-full h-full object-contain drop-shadow-2xl will-change-transform",
               isMobile ? "float-drift" : "float-sway"
@@ -126,8 +130,7 @@ export default function Home() {
               "absolute top-[42%] w-24 sm:w-32 opacity-70",
               dir === "rtl" ? "left-[18%]" : "right-[18%]"
             )}
-            dragConstraints={heroRef}
-            draggable={false}
+            draggable
             innerClassName={cn(
               "w-full h-full object-contain drop-shadow-2xl will-change-transform",
               isMobile ? "float-tilt-soft" : "float-tilt"
@@ -192,7 +195,6 @@ export default function Home() {
                 src={`${import.meta.env.BASE_URL}images/logo-shape.png`}
                 alt="Decorative 3D Shape"
                 className="absolute top-[10%] right-0 w-64 h-64 z-20"
-                dragConstraints={heroRef}
                 innerClassName="w-full h-full object-contain drop-shadow-2xl will-change-transform float-rise"
               />
 
@@ -201,7 +203,6 @@ export default function Home() {
                 src={`${import.meta.env.BASE_URL}images/floating-sticker-1.png`}
                 alt="Floating Sticker"
                 className="absolute bottom-[20%] left-[10%] w-72 h-72 z-30"
-                dragConstraints={heroRef}
                 innerClassName="w-full h-full object-contain drop-shadow-2xl will-change-transform float-sway"
               />
 
@@ -209,7 +210,6 @@ export default function Home() {
                 src={`${import.meta.env.BASE_URL}images/floating-sticker-2.png`}
                 alt="Floating Typography Sticker"
                 className="absolute top-[36%] right-[8%] w-52 h-52 z-20"
-                dragConstraints={heroRef}
                 innerClassName="w-full h-full object-contain drop-shadow-2xl will-change-transform float-tilt"
               />
 
@@ -220,19 +220,23 @@ export default function Home() {
               <motion.div
                 className="absolute top-[30%] right-[20%] w-48 h-64 bg-card border-2 border-border rounded-xl -rotate-6 shadow-2xl p-4 flex flex-col justify-between z-10 cursor-grab active:cursor-grabbing"
                 drag
-                dragConstraints={heroRef}
                 dragElastic={0.08}
                 dragMomentum={false}
                 whileDrag={{ scale: 1.02 }}
               >
-                <div className="w-10 h-10 rounded-full bg-primary mb-4" />
-                <div className="space-y-2">
-                  <div className="h-2 w-full bg-muted rounded-full" />
-                  <div className="h-2 w-2/3 bg-muted rounded-full" />
-                  <div className="h-2 w-4/5 bg-muted rounded-full" />
+                <div className="w-10 h-10 rounded-full bg-primary/15 text-primary mb-4 flex items-center justify-center">
+                  <Star size={18} className="fill-primary" />
+                </div>
+                <div>
+                  <p className="font-display text-xl leading-tight text-foreground">
+                    A little joy,
+                    <br />
+                    made for you.
+                  </p>
+                  <p className="mt-3 text-xs text-muted-foreground">Good things are in the works.</p>
                 </div>
                 <div className="mt-8 pt-4 border-t border-border flex justify-between">
-                  <span className="font-display text-xs text-muted-foreground">IN PROGRESS</span>
+                  <span className="font-display text-xs text-muted-foreground">MADE WITH LOVE</span>
                   <CheckCircle2 size={14} className="text-primary" />
                 </div>
               </motion.div>
